@@ -80,6 +80,20 @@ Reruns the program on its recorded held-out scenes and compares the outcome scen
 
 `envs/<benchmark>/bin/python scripts/write.py --list` lists the tasks that an agent can start from. The *DexMimicGen*, *Adroit* and *RoboCasa* tasks are in [Agentic Data Curation](https://github.com/YolandaXZhu/agentic-data-curation).
 
+## Citation
+
+If you use this code, please cite [Agentic Data Curation](https://arxiv.org/abs/2612.06252).
+
+```bibtex
+@article{agenticdatacuration2026,
+  title  = {Agentic Data Curation: Coding Agents Can Train Policies to Privileged-Code Success Rates},
+  author = {Zhu, Yolanda X. and Xie, Shuangyu and Chen, Kaiyuan and Yoo, Uksang and
+            Zhu, Yuke and Fan, Linxi and Huang, Spencer and Goldberg, Ken},
+  url    = {https://arxiv.org/abs/2612.06252},
+  year   = {2026}
+}
+```
+
 ## License
 
 MIT (see [`LICENSE`](LICENSE)). The simulators keep their own licenses.
