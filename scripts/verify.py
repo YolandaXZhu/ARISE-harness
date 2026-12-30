@@ -32,6 +32,8 @@ def main() -> int:
     parser.add_argument("--list", action="store_true", help="list the programs with their recorded success")
     parser.add_argument("--episodes", type=int, default=20, help="held-out scenes to run, from the first (default 20)")
     parser.add_argument("--workers", type=int, default=2)
+    parser.add_argument("--show-graph-disagreements", action="store_true",
+                        help="also list scenes where the graph exit differs from the scored outcome")
     parser.add_argument("--out", type=Path, default=ROOT / "work" / "verify")
     args = parser.parse_args()
     args.out = args.out.resolve()
@@ -66,6 +68,12 @@ def main() -> int:
         if bool(row["success"]) != recorded[row["seed"]]:
             print(f"  scene {row['seed']}: now {'success' if row['success'] else 'failure'}, "
                   f"recorded {'success' if recorded[row['seed']] else 'failure'}")
+        if args.show_graph_disagreements and isinstance(row["success"], bool):
+            graph = row.get("graph")
+            status = graph.get("exit_status") if isinstance(graph, dict) else None
+            scored = "success" if row["success"] else "failure"
+            if status in ("success", "failure") and status != scored:
+                print(f"  scene {row['seed']}: graph exit {status}, scored outcome {scored}")
     return 0
 
 
